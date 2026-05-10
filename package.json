@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@clerk/backend": "^3.4.7",
     "@clerk/nextjs": "^7.3.2",
     "@prisma/client": "^6.19.3",
     "cloudinary": "^2.10.0",

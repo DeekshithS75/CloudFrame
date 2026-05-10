@@ -1,12 +1,26 @@
+import { currentUser } from "@clerk/nextjs/server";
+import { syncUser } from "@/lib/user";
 import { UserButton } from "@clerk/nextjs";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const user = await currentUser();
+
+  await syncUser(user);
+
   return (
     <div className="p-10">
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-center mb-10">
         <h1 className="text-4xl font-bold">CloudFrame Dashboard</h1>
 
         <UserButton />
+      </div>
+
+      <div className="border rounded-xl p-6">
+        <h2 className="text-2xl font-semibold">Welcome {user.firstName}</h2>
+
+        <p className="text-gray-500 mt-2">
+          AI-powered media management platform
+        </p>
       </div>
     </div>
   );
