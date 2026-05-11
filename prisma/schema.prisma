@@ -14,4 +14,16 @@ model User {
   username  String?
   imageUrl  String?
   createdAt DateTime @default(now())
+
+  medias Media[]
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  publicId  String
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User @relation(fields: [userId], references: [id])
 }

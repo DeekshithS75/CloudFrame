@@ -1,7 +1,7 @@
 import { currentUser } from "@clerk/nextjs/server";
 import { syncUser } from "@/lib/user";
 import { UserButton } from "@clerk/nextjs";
-
+import Link from "next/link";
 export default async function DashboardPage() {
   const user = await currentUser();
 
@@ -22,6 +22,11 @@ export default async function DashboardPage() {
           AI-powered media management platform
         </p>
       </div>
+      <Link href="/gallery">
+        <button className="px-5 py-2 bg-blue-600 text-white rounded-lg">
+          Gallery
+        </button>
+      </Link>
     </div>
   );
 }
