@@ -27,6 +27,11 @@ export default async function DashboardPage() {
           Open Media Library
         </button>
       </Link>
+      <Link href="/videos">
+        <button className="mt-6 px-5 py-2 bg-purple-600 text-white rounded-lg">
+          Open Video Studio
+        </button>
+      </Link>
     </div>
   );
 }

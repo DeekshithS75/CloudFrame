@@ -16,9 +16,21 @@ model User {
   createdAt DateTime @default(now())
 
   medias Media[]
+
+  videos Video[]
 }
 
 model Media {
+  id        String   @id @default(cuid())
+  url       String
+  publicId  String
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User @relation(fields: [userId], references: [id])
+}
+
+model Video {
   id        String   @id @default(cuid())
   url       String
   publicId  String

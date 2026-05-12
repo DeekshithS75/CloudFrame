@@ -4,6 +4,8 @@ const isProtectedRoute = createRouteMatcher([
   "/dashboard(.*)",
   "/media(.*)",
   "/editor(.*)",
+  "/videos(.*)",
+  "/video-editor(.*)",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
