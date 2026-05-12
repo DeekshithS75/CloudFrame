@@ -45,7 +45,7 @@ export default function MediaPage() {
           {({ open }) => (
             <button
               onClick={() => open()}
-              className="px-5 py-2 bg-purple-600 text-white rounded-lg"
+              className="px-5 py-2 bg-purple-600 text-white rounded-lg shadow"
             >
               Upload Media
             </button>
@@ -58,11 +58,39 @@ export default function MediaPage() {
           <div key={item.id} className="border rounded-xl p-4">
             <img src={item.url} alt="Media" className="rounded-lg mb-4" />
 
-            <Link href={`/editor/${item.id}`}>
-              <button className="w-full py-2 bg-black text-white rounded-lg">
-                Edit
+            <div className="flex flex-col gap-3">
+              <Link href={`/editor/${item.id}`}>
+                <button className="w-full py-2 bg-black text-white rounded-lg">
+                  Edit
+                </button>
+              </Link>
+
+              <a href={item.url} download target="_blank">
+                <button className="w-full py-2 bg-blue-600 text-white rounded-lg">
+                  Download
+                </button>
+              </a>
+
+              <button
+                onClick={async () => {
+                  await fetch("/api/media/delete", {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                      id: item.id,
+                      publicId: item.publicId,
+                    }),
+                  });
+
+                  fetchMedia();
+                }}
+                className="w-full py-2 bg-red-600 text-white rounded-lg"
+              >
+                Delete
               </button>
-            </Link>
+            </div>
           </div>
         ))}
       </div>
